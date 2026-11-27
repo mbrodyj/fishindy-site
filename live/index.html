@@ -122,6 +122,9 @@ p{margin:0}
 .shape i.inset{position:absolute;left:58px;top:12px;width:32px;height:22px;background:color-mix(in srgb,var(--cyan) 25%,transparent);border-color:var(--cyan)}
 .cell .tag{position:absolute;top:18px;right:18px}
 .cell p{color:var(--soft);font-size:16px}
+.ph{display:inline-block;font:600 13px/1.3 Barlow,sans-serif;color:#F5B83D;border:1px dashed #F5B83D;border-radius:4px;padding:2px 7px;background:rgba(245,184,61,.08);margin-top:6px}
+.who.team{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:980px){.who.team{grid-template-columns:minmax(0,1fr)}}
 .big{font:700 clamp(54px,6vw,84px)/.9 Rajdhani,sans-serif;color:var(--green);height:64px;display:flex;align-items:end;margin-bottom:6px}
 .rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
 .mv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
@@ -298,6 +301,7 @@ footer{background:var(--bg);color:var(--soft);font-size:15px;border-top:1px soli
         <li><strong>Bow and console cameras</strong><span class="tag auto">Now</span><p>Weatherproof, mounted once, rolling every time you power up.</p></li>
         <li><strong>Add another camera</strong><span class="tag auto">Now</span><p>Mount it, plug it into the box, and it's another angle on the show.</p></li>
         <li><strong>2 custom HDMI inputs</strong><span class="tag auto">Now</span><p>Plug in a drone controller, an action cam, a second sonar unit or anything else with an HDMI out.</p></li>
+        <li><strong>Your DJI camera, your SD card</strong><span class="tag auto">Now</span><p>Keep recording to the camera's SD card the way you always have, for the editor or videographer who wants the card. With CastNET you don't need to.</p></li>
         <li><strong>Two boats at once</strong><span class="tag auto">Now</span><p>Done at Okeechobee: two boats recorded the same day.</p></li>
         <li><strong>Drone feed</strong><span class="tag auto">Now</span><p>Flown at Okeechobee: the drone shot went out live with the boat cam and the team score on screen.</p></li>
       </ul>
@@ -352,6 +356,20 @@ footer{background:var(--bg);color:var(--soft);font-size:15px;border-top:1px soli
       <div class="soonc"><span class="tag soon">Coming soon</span><h3>Go live yourself</h3><p>Tap Go Live and Stop from the boat.</p></div>
       <div class="soonc"><span class="tag soon">Coming soon</span><h3>Phone as the studio</h3><p>A lighter setup that runs from an Android phone.</p></div>
       <div class="soonc"><span class="tag soon">Coming soon</span><h3>Tournament screen</h3><p>Several boats and live standings on one broadcast.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="team" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Who's behind it</p><h2>More than one guy <span class="g">with a camera.</span></h2></div>
+      <p>CastNET is backed by two veteran engineers from space systems, automotive manufacturing and precision 3D printing. Brody builds it and is the one you talk to.</p>
+    </div>
+    <div class="who team">
+      <div><h3>Retired Chrysler, GM and Hurco engineer</h3><p>Decades building production lines and precision 3D printing systems. An early backer of CastNET.</p></div>
+      <div><h3>Retired NASA engineer</h3><p>Designed systems for space. An early backer of CastNET.</p></div>
+      <div><h3>Brody McWilliams</h3><p>Founder. Builds the system and is your point of contact from first call to first stream.</p></div>
     </div>
   </div>
 </section>
