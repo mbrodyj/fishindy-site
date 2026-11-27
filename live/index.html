@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CastNET Live From the Boat</title>
+<meta name="description" content="You fish. CastNET records everything and turns your day into live streams, captioned clips and a full vlog. No camera man. Zero editing.">
+<link rel="icon" href="assets/castnet-cn.png">
+<meta property="og:title" content="CastNET: You fish. Everything gets recorded.">
+<meta property="og:description" content="Every camera, drone and your sonar recorded on the boat. Live on every platform, captioned clips, pop-ups and a full-day vlog. No camera man. Zero editing.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://fishindy.com/live/">
+<meta property="og:image" content="https://fishindy.com/live/assets/live-boat-sonar.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE calm, capable, creator-first (CastNET brand system), with a hard "don't miss it" edge
+   IDEA the angler's day as a HUD: you fish, every camera is captured, one day comes out in every format
+   PICTURE a real frame from Shawn's stream inside CastNET's split green stream frame, feeds fanning out to every format
+   COLOUR CastNET brand: green on near-black, panels #11171B, text #EDEDED; red only for the LIVE dot
+   TYPE Rajdhani 700 (geometric tech, close to the wordmark) + Barlow
+   LAYOUT laptop: headline across the top, stream frame 2/3 with formats 1/3; phone: stacked */
+:root{color-scheme:dark;--bg:#060809;--bg2:#0A0A0A;--panel:#11171B;--panel2:#161E23;--line:#1F2A30;--ink:#EDEDED;--soft:#A3A3B0;--green:#74D62A;--neon:#39FF14;--cyan:#00E5FF;--amber:#FFAA00;--red:#FF4444}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:Rajdhani,"Arial Narrow",sans-serif;font-weight:700;line-height:1;letter-spacing:-.005em;margin:0;text-wrap:balance}
+h1{font-size:clamp(46px,7.6vw,104px)}
+h2{font-size:clamp(34px,4.4vw,58px)}
+h3{font-size:25px;line-height:1.1}
+p{margin:0}
+.g{color:var(--green)}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(44px,6vw,96px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.kicker{font:700 15px/1 Rajdhani,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--green);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kicker::before{content:"";width:28px;height:2px;background:var(--green)}
+.nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:8px 24px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .brand img{height:40px;width:auto}
+.links{display:flex;flex-wrap:wrap;gap:4px 22px;margin-left:auto;font-weight:500;color:var(--soft)}
+.links a{text-decoration:none;padding:10px 0}
+.links a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 22px;border-radius:8px;font:700 20px/1 Rajdhani,sans-serif;text-decoration:none;border:2px solid transparent;cursor:pointer}
+.btn.go{background:var(--green);color:#071003}
+.btn.go:hover{background:#86e83c;box-shadow:0 0 24px -4px var(--neon)}
+.btn.ghost{border-color:var(--green);color:var(--green);background:transparent}
+.btn.ghost:hover{background:color-mix(in srgb,var(--green) 12%,transparent)}
+.btn:focus-visible,a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.nav .btn{min-height:44px;font-size:18px}
+.hero{position:relative;background:radial-gradient(90% 70% at 85% 0%,color-mix(in srgb,var(--green) 16%,transparent) 0%,transparent 60%),var(--bg);padding-top:clamp(28px,4vw,56px);isolation:isolate}
+.hero::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.5;background:repeating-radial-gradient(circle at 85% -10%,transparent 0 46px,color-mix(in srgb,var(--green) 10%,transparent) 46px 47px);-webkit-mask:linear-gradient(180deg,#000 0%,transparent 75%);mask:linear-gradient(180deg,#000 0%,transparent 75%)}
+.hero-top{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px 48px;align-items:end}
+.lede{font-size:clamp(18px,1.6vw,21px);color:var(--soft);max-width:34em}
+.lede b{color:var(--ink)}
+.ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.wall{display:grid;grid-template-columns:minmax(0,2fr) 64px minmax(0,1fr);margin-top:clamp(28px,4vw,48px);align-items:stretch}
+.sframe{position:relative;padding:14px;border-radius:14px}
+.sframe::before,.sframe::after{content:"";position:absolute;top:0;bottom:0;width:calc(50% - 6px);border:2px solid var(--green);pointer-events:none}
+.sframe::before{left:0;border-right:0;border-radius:14px 0 0 14px}
+.sframe::after{right:0;border-left:0;border-radius:0 14px 14px 0}
+.tick{position:absolute;width:18px;height:18px;border:3px solid var(--neon);pointer-events:none}
+.tick.a{top:-3px;left:-3px;border-right:0;border-bottom:0;border-radius:6px 0 0 0}.tick.b{top:-3px;right:-3px;border-left:0;border-bottom:0;border-radius:0 6px 0 0}.tick.c{bottom:-3px;left:-3px;border-right:0;border-top:0;border-radius:0 0 0 6px}.tick.d{bottom:-3px;right:-3px;border-left:0;border-top:0;border-radius:0 0 6px 0}
+.screen{position:relative;border-radius:6px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.screen img{width:100%;height:100%;object-fit:cover}
+.screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px);pointer-events:none}
+.bug{position:absolute;top:12px;left:12px;z-index:1;display:flex;align-items:center;gap:8px;background:rgba(6,8,9,.86);border:1px solid var(--red);color:#fff;font:700 17px/1 Rajdhani,sans-serif;letter-spacing:.12em;padding:7px 11px 6px;border-radius:4px}
+.bug i{width:9px;height:9px;border-radius:50%;background:var(--red);animation:blink 1.4s steps(2,start) infinite}
+.rec{position:absolute;top:12px;right:12px;z-index:1;background:rgba(6,8,9,.86);border:1px solid var(--green);color:var(--green);font:700 15px/1 Rajdhani,sans-serif;letter-spacing:.1em;padding:7px 10px 6px;border-radius:4px}
+.l3{position:absolute;left:12px;right:12px;bottom:12px;z-index:1;display:flex;align-items:center;gap:12px;background:rgba(6,8,9,.88);border:1px solid var(--green);border-radius:6px;padding:6px 12px 6px 6px}
+.l3 img{height:30px;width:auto}
+.l3 b{font:700 clamp(15px,1.7vw,22px)/1.1 Rajdhani,sans-serif;white-space:nowrap}
+.l3 span{color:var(--soft);font-size:clamp(13px,1.3vw,16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mon-foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding:12px 4px 0;font-size:14px;color:var(--soft)}
+.mon-foot b{color:var(--green);font-weight:700}
+.cables{position:relative}
+.cables svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cables path{fill:none;stroke:#22323a;stroke-width:2}
+.cables path.p{stroke:var(--neon);stroke-width:3;stroke-dasharray:6 28;animation:flow 1.6s linear infinite;filter:drop-shadow(0 0 4px var(--neon))}
+.outs{display:grid;gap:10px;align-content:space-between}
+.out{display:grid;grid-template-columns:46px minmax(0,1fr) auto;align-items:center;gap:12px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.out .ic{width:46px;height:46px;border-radius:8px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);font:700 15px/1 Rajdhani,sans-serif;color:var(--green)}
+.out strong{display:block;font-weight:700;line-height:1.2}
+.out small{display:block;color:var(--soft);font-size:14px;line-height:1.3}
+.tag{font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.1em;text-transform:uppercase;padding:5px 8px 4px;border-radius:4px;white-space:nowrap}
+.tag.live{background:var(--red);color:#fff}
+.tag.auto{background:var(--green);color:#071003}
+.tag.soon{border:1px solid var(--amber);color:var(--amber)}
+.caption{margin-top:12px;font-size:14px;color:var(--soft)}
+.ticker{background:var(--green);color:#071003;font:700 clamp(20px,2.4vw,30px)/1 Rajdhani,sans-serif;display:flex;flex-wrap:wrap;justify-content:center;gap:6px 26px;padding:16px max(5vw,16px)}
+.ticker span{white-space:nowrap}
+.ticker span+span::before{content:"";display:inline-block;width:8px;height:22px;background:#071003;margin-right:26px;vertical-align:middle;position:relative;top:-3px;transform:skewX(-18deg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;counter-reset:s}
+.step{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:24px 24px 26px;overflow:hidden}
+.step::before{counter-increment:s;content:"0" counter(s);position:absolute;right:16px;top:6px;font:700 88px/1 Rajdhani,sans-serif;color:color-mix(in srgb,var(--green) 14%,transparent)}
+.step h3{color:var(--green);margin-bottom:10px}
+.step p{color:var(--soft);font-size:16px;position:relative}
+.step .you{display:inline-block;margin-top:14px;font:700 14px/1 Rajdhani,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);border-bottom:2px solid var(--green);padding-bottom:4px}
+.miss{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.miss p+p{margin-top:14px}
+.miss .soft{color:var(--soft)}
+.chain{list-style:none;margin:24px 0 0;padding:0;display:grid}
+.chain li{display:grid;grid-template-columns:20px minmax(0,1fr);gap:14px;padding-bottom:16px;position:relative}
+.chain li::before{content:"";width:12px;height:12px;transform:rotate(45deg);border:3px solid var(--green);margin:6px 0 0 1px;background:var(--bg)}
+.chain li:not(:last-child)::after{content:"";position:absolute;left:8px;top:24px;bottom:0;width:2px;background:var(--line)}
+.chain li:last-child::before{background:var(--neon);border-color:var(--neon);box-shadow:0 0 12px var(--neon)}
+.chain b{display:block}
+.chain span{color:var(--soft);font-size:15px}
+.frame{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:10px}
+.frame figcaption{font-size:14px;color:var(--soft);padding:10px 4px 2px}
+.fmt{background:var(--bg2);border-block:1px solid var(--line)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:32px}
+.head>p{max-width:30em;color:var(--soft)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.cell{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:22px 22px 24px;display:flex;flex-direction:column;gap:10px}
+.cell:hover{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+.shape{position:relative;display:flex;align-items:end;gap:6px;height:64px;margin-bottom:6px}
+.shape i{display:block;border:2px solid var(--green);border-radius:4px;background:color-mix(in srgb,var(--green) 10%,transparent)}
+.shape i.inset{position:absolute;left:58px;top:12px;width:32px;height:22px;background:color-mix(in srgb,var(--cyan) 25%,transparent);border-color:var(--cyan)}
+.cell .tag{position:absolute;top:18px;right:18px}
+.cell p{color:var(--soft);font-size:16px}
+.big{font:700 clamp(54px,6vw,84px)/.9 Rajdhani,sans-serif;color:var(--green);height:64px;display:flex;align-items:end;margin-bottom:6px}
+.rig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.mv{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tile{position:relative;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:linear-gradient(160deg,#141c21,#0a0f12);border:1px solid var(--line);display:grid;place-items:center}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile svg{width:34%;max-width:56px;fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round;opacity:.85}
+.tile .lbl{position:absolute;left:6px;bottom:6px;background:rgba(6,8,9,.85);color:var(--ink);font:700 13px/1 Rajdhani,sans-serif;letter-spacing:.04em;padding:4px 6px 3px;border-radius:3px}
+.tile .dot{position:absolute;top:7px;right:7px;width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 2px rgba(6,8,9,.7)}
+.mv figcaption{font-size:14px;color:var(--soft);padding:10px 2px 0}
+.legend{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:10px}
+.legend li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.legend p{grid-column:1/-1;color:var(--soft);font-size:15px}
+.money{background:radial-gradient(70% 90% at 0% 100%,color-mix(in srgb,var(--green) 12%,transparent),transparent 65%),var(--bg)}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.phone{justify-self:center;width:min(300px,100%);aspect-ratio:9/16;border:2px solid var(--line);border-radius:28px;background:#000;position:relative;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+.phone img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:30% 50%}
+.cap{position:absolute;left:8%;right:8%;top:50%;text-align:center;font:700 28px/1.1 Rajdhani,sans-serif;color:#fff;text-shadow:0 2px 0 #000,0 0 10px #000}
+.cap em{font-style:normal;color:var(--neon)}
+.pop{position:absolute;left:7%;right:7%;bottom:6%;display:grid;grid-template-columns:40px minmax(0,1fr);gap:10px;align-items:center;background:rgba(6,8,9,.92);border:1px solid var(--green);border-radius:10px;padding:10px}
+.pop .pi{width:40px;height:40px;border-radius:8px;background:var(--panel2);display:grid;place-items:center;color:var(--green);font:700 18px Rajdhani,sans-serif}
+.pop b{display:block;font-size:14px;line-height:1.2}
+.pop small{display:block;color:var(--green);font-size:12px;letter-spacing:.08em;text-transform:uppercase}
+.feat{display:grid;gap:14px;margin-top:24px}
+.feat div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 14px;align-items:center;border-left:3px solid var(--green);padding:4px 0 4px 16px}
+.feat div.s{border-left-color:var(--amber)}
+.feat p{grid-column:1/-1;color:var(--soft);font-size:16px}
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:28px}
+.who div{border-top:3px solid var(--green);padding-top:14px}
+.who p{color:var(--soft);font-size:16px;margin-top:6px}
+.soon{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(210px,100%),1fr));gap:16px;margin-top:28px}
+.soonc{border:2px dashed #3a3424;border-radius:12px;padding:20px}
+.soonc .tag{display:inline-block;margin-bottom:12px}
+.soonc p{color:var(--soft);font-size:16px;margin-top:6px}
+.cta{background:var(--green);color:#071003}
+.cta-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,4vw,64px);align-items:start}
+.cta h2{font-size:clamp(40px,5.6vw,78px)}
+.cta p.l{font-size:20px;margin-top:16px;max-width:28em}
+.cta .direct{margin-top:22px;font-size:18px}
+.cta .direct a{font-weight:700}
+.cta .btn:focus-visible,.cta a:focus-visible{outline-color:#071003}
+form{background:var(--bg);color:var(--ink);border-radius:14px;padding:22px;display:grid;gap:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:15px}
+input,select,textarea{font:16px/1.4 Barlow,sans-serif;padding:12px;border:1px solid #2a3a42;border-radius:8px;background:var(--panel);color:var(--ink);width:100%}
+textarea{min-height:90px;resize:vertical}
+form .btn{width:100%}
+.out-msg{display:none;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:14px;font-size:15px;white-space:pre-wrap}
+.out-msg.on{display:block}
+.form-note{font-size:14px;color:var(--soft)}
+footer{background:var(--bg);color:var(--soft);font-size:15px;border-top:1px solid var(--line)}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:16px}
+.foot img{height:28px;width:auto}
+@keyframes blink{to{opacity:.15}}
+@keyframes flow{to{stroke-dashoffset:-34}}
+@media (prefers-reduced-motion:reduce){.bug i,.cables path.p{animation:none}html{scroll-behavior:auto}}
+@media (max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.hero-top,.miss,.rig,.mgrid,.cta-grid{grid-template-columns:minmax(0,1fr)}.wall{grid-template-columns:minmax(0,1fr)}.cables{display:none}.outs{margin-top:12px;grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:600px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.links{display:none}.nav .btn{margin-left:auto}.nav .brand img{height:30px}.outs,.grid,.who{grid-template-columns:minmax(0,1fr)}.l3 span{display:none}.mon-foot{font-size:13px}.ticker span+span::before{margin-right:14px}.ticker{gap:6px 14px}}
+</style>
+</head>
+<body>
+<nav class="nav" aria-label="Main">
+  <a class="brand" href="#top"><img src="assets/castnet-logo.png" alt="CastNET" width="1000" height="200"></a>
+  <div class="links"><a href="#day">Your day</a><a href="#formats">Every format</a><a href="#rig">Cameras</a><a href="#money">Captions and links</a></div>
+  <a class="btn go" href="#book">Get your boat set up</a>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="hero-top">
+      <div>
+        <p class="kicker">Live from the boat</p>
+        <h1>You fish. <span class="g">Everything gets recorded.</span></h1>
+      </div>
+      <div>
+        <p class="lede">Every cast, every bite, every angle (drone included), saved in full quality on your boat and turned into <b>whatever you need</b>: live on every platform, captioned vertical clips, highlight reels and a full-day vlog. <b>No camera man. Zero editing.</b></p>
+        <div class="ctas"><a class="btn go" href="#book">Get your boat set up</a><a class="btn ghost" href="#proof">See a real catch</a></div>
+      </div>
+    </div>
+
+    <div class="wall">
+      <figure class="sframe" style="margin:0">
+        <span class="tick a"></span><span class="tick b"></span><span class="tick c"></span><span class="tick d"></span>
+        <div class="screen">
+          <img src="assets/live-boat-sonar.jpg" alt="Live feed: Shawn on the front deck casting, with his forward-facing sonar inset in the top right corner" width="720" height="405">
+          <div class="bug"><i></i>LIVE</div>
+          <div class="rec">REC</div>
+          <div class="l3"><img src="assets/castnet-cn.png" alt="" width="272" height="161"><b>Fish on?</b><span>Boat cam and sonar, recorded and live</span></div>
+        </div>
+        <div class="mon-foot"><span>Live out <b>1080p30</b></span><span>Recording on the boat <b>all day</b></span><span>Sonar on screen <b>Yes</b></span></div>
+      </figure>
+      <div class="cables" aria-hidden="true"><svg id="cab"></svg></div>
+      <div class="outs" id="outs">
+        <div class="out"><div class="ic">LIVE</div><div><strong>Every platform</strong><small>YouTube, Facebook and more</small></div><span class="tag live">Live</span></div>
+        <div class="out"><div class="ic">9:16</div><div><strong>Catch clips</strong><small>Vertical, auto captions</small></div><span class="tag auto">Auto</span></div>
+        <div class="out"><div class="ic">HL</div><div><strong>Highlight reel</strong><small>The day's best, stitched</small></div><span class="tag auto">Auto</span></div>
+        <div class="out"><div class="ic">VLOG</div><div><strong>Full-day vlog</strong><small>Every catch, no dead time</small></div><span class="tag auto">Auto</span></div>
+        <div class="out"><div class="ic">$</div><div><strong>Pop-ups and links</strong><small>Your gear, one tap to buy</small></div><span class="tag auto">Auto</span></div>
+        <div class="out"><div class="ic">RAW</div><div><strong>Full-quality files</strong><small>For your editor or sponsor</small></div><span class="tag auto">Saved</span></div>
+      </div>
+    </div>
+    <p class="caption">Real frame from Shawn's live stream on Nov 21, 2026: boat camera with his sonar on screen.</p>
+  </div>
+</header>
+
+<div class="ticker" aria-label="What happens on a CastNET boat"><span>Fish on</span><span>Recorded</span><span>Live everywhere</span><span>Clipped</span><span>Captioned</span><span>Ready to post</span></div>
+
+<section class="band" id="day">
+  <div class="wrap">
+    <p class="kicker">Your day on a CastNET boat</p>
+    <h2>Your whole job is <span class="g">fishing.</span></h2>
+    <div class="steps">
+      <div class="step"><h3>Turn it on</h3><p>Cameras are mounted and wired to your boat. Power up and your cameras and sonar start recording. The live side is run for you.</p><span class="you">You: power up</span></div>
+      <div class="step"><h3>Fish</h3><p>No framing shots, no holding a phone, no wondering if you got it. If it happened on your boat, it's saved in full quality, even when the signal drops.</p><span class="you">You: catch fish</span></div>
+      <div class="step"><h3>Post</h3><p>Catches are found and cut for you: captioned vertical clips, a highlight reel and a full-day vlog, ready the same day.</p><span class="you">You: hit post</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="proof" style="padding-top:0">
+  <div class="wrap miss">
+    <div>
+      <p class="kicker">Nov 24, 2026</p>
+      <h2>One big bass. <span class="g">Nobody had to film it.</span></h2>
+      <p style="margin-top:18px">Shawn hooked a big bass with his Lowrance data on screen, and everyone watching saw it happen. Nobody was in the boat running a camera, and nobody sat down that night to edit.</p>
+      <p class="soft">That same day came out as a full vlog on its own: six catches, each one cast to release, in order, with the dead time cut out.</p>
+      <ol class="chain">
+        <li><div><b>Hooked on camera</b><span>Boat cameras and sonar rolling the whole time</span></div></li>
+        <li><div><b>Saved on the boat</b><span>Full-quality recording, even through signal drops</span></div></li>
+        <li><div><b>Clipped and captioned</b><span>The catch is found and cut automatically</span></div></li>
+        <li><div><b>Ready for every feed</b><span>Live replay, vertical clip and day vlog</span></div></li>
+      </ol>
+      <div class="ctas"><a class="btn go" href="#book">Ask to see the full catch</a></div>
+    </div>
+    <figure class="frame" style="margin:0">
+      <img src="assets/sonar-full.jpg" alt="Live sonar full screen with the boat camera in the corner while Shawn works a brush pile" width="720" height="405" style="border-radius:6px">
+      <figcaption>Sonar full screen, boat cam in the corner: what viewers saw on Shawn's Nov 21 stream when a good fish showed up over a brush pile.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band fmt" id="formats">
+  <div class="wrap">
+    <div class="head"><div><p class="kicker">One day in, every format out</p><h2>Shot once. <span class="g">Ready for anywhere.</span></h2></div><p>The same day on the water comes back cut for every place your fans and sponsors look, without you opening an editor.</p></div>
+    <div class="grid">
+      <div class="cell"><span class="tag live">Live</span><div class="shape"><i style="width:96px;height:54px"></i></div><h3>Live stream</h3><p>Widescreen 1080p30 with your sonar on screen, out to YouTube, Facebook and your other channels.</p></div>
+      <div class="cell"><span class="tag auto">Auto</span><div class="shape"><i style="width:36px;height:64px"></i><i style="width:36px;height:64px"></i><i style="width:36px;height:64px"></i></div><h3>Vertical clips</h3><p>9:16 with word-by-word captions for Reels, TikTok and Shorts.</p></div>
+      <div class="cell"><span class="tag auto">Auto</span><div class="shape"><i style="width:40px;height:34px"></i><i style="width:40px;height:34px"></i><i style="width:40px;height:34px"></i><i style="width:40px;height:34px"></i></div><h3>Highlight reel</h3><p>The day's best moments stitched into one short, end of day.</p></div>
+      <div class="cell"><span class="tag auto">Auto</span><div class="big">11:28</div><h3>Full-day vlog</h3><p>Shawn's Nov 24 show: six catches, cast to release, cut on its own. Long-form YouTube without the editing night.</p></div>
+      <div class="cell"><span class="tag auto">Saved</span><div class="shape"><i style="width:56px;height:64px;border-style:dashed"></i><i style="width:56px;height:64px;border-style:dashed"></i></div><h3>Full-quality files</h3><p>The boat keeps its own recording, so your editor, sponsor or TV partner gets the real footage, not a stream rip.</p></div>
+      <div class="cell"><span class="tag live">Live</span><div class="shape"><i style="width:96px;height:54px"></i><i class="inset"></i></div><h3>Sonar on screen</h3><p>Your Lowrance screen and data on the broadcast, so viewers see the fish before you hook it. Standard on every install.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="rig">
+  <div class="wrap rig">
+    <figure class="mv" style="margin:0">
+      <div class="tiles">
+        <div class="tile real"><img src="assets/live-boat-sonar.jpg" alt="Boat camera: Shawn casting from the front deck" width="720" height="405" style="object-position:20% 50%"><span class="lbl">Boat cam</span><i class="dot"></i></div>
+        <div class="tile real"><img src="assets/sonar-full.jpg" alt="Live sonar screen" width="720" height="405"><span class="lbl">Sonar</span><i class="dot"></i></div>
+        <div class="tile real"><img src="assets/okee-console.jpg" alt="Console camera on Lake Okeechobee: two anglers casting from the front deck" width="720" height="405" loading="lazy"><span class="lbl">Console cam</span><i class="dot"></i></div>
+        <div class="tile real"><img src="assets/okee-drone.jpg" alt="Drone view from above: the boat fishing a grass line on Lake Okeechobee" width="720" height="405" loading="lazy"><span class="lbl">Drone</span><i class="dot"></i></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32v8l-4 6H12l-4-6z"/><path d="M15 23h18"/></svg><span class="lbl">HDMI in</span><i class="dot"></i></div>
+        <div class="tile"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 18h32v8l-4 6H12l-4-6z"/><path d="M15 23h18"/></svg><span class="lbl">HDMI in</span><i class="dot"></i></div>
+      </div>
+      <figcaption>Every angle on one screen, and every one of them recording on the boat.</figcaption>
+    </figure>
+    <div>
+      <p class="kicker">Cameras</p>
+      <h2>More angles <span class="g">without more work.</span></h2>
+      <p style="margin-top:16px;color:var(--soft)">The kit runs two to three USB cameras plus your sonar, and two more HDMI inputs for whatever you want on the show. Everything records on the boat, and the angles are switched for you while you fish.</p>
+      <ul class="legend">
+        <li><strong>Bow and console cameras</strong><span class="tag auto">Now</span><p>Weatherproof, mounted once, rolling every time you power up.</p></li>
+        <li><strong>Add another camera</strong><span class="tag auto">Now</span><p>Mount it, plug it into the box, and it's another angle on the show.</p></li>
+        <li><strong>2 custom HDMI inputs</strong><span class="tag auto">Now</span><p>Plug in a drone controller, an action cam, a second sonar unit or anything else with an HDMI out.</p></li>
+        <li><strong>Two boats at once</strong><span class="tag auto">Now</span><p>Done at Okeechobee: two boats recorded the same day.</p></li>
+        <li><strong>Drone feed</strong><span class="tag auto">Now</span><p>Flown at Okeechobee: the drone shot went out live with the boat cam and the team score on screen.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="show" style="padding-top:0">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="kicker">Lake Okeechobee, Nov 16</p><h2>This is what your viewers see. <span class="g">Live.</span></h2></div>
+      <p>Drone overhead, boat cam in the corner and the team's score on screen, all in one shot. Nobody edited this. It went out live from the lake.</p>
+    </div>
+    <figure class="frame" style="margin:0">
+      <img src="assets/okee-showcase.jpg" alt="Live broadcast frame from Lake Okeechobee: drone shot of the boat in the grass, boat camera in the corner and the team score overlay" width="1600" height="900" loading="lazy" style="border-radius:6px;width:100%;height:auto;display:block">
+      <figcaption>A real frame from the Team A broadcast: drone, boat cam and live score in one shot.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band money" id="money">
+  <div class="wrap mgrid">
+    <div class="phone" role="img" aria-label="Example vertical clip with a caption and a product pop-up">
+      <img src="assets/live-boat-sonar.jpg" alt="" width="720" height="405">
+      <div class="cap">He's <em>right</em> on the brush pile</div>
+      <div class="pop"><div class="pi">$</div><div><small>Auto pop-up</small><b>The bait he's throwing, one tap to buy</b></div></div>
+    </div>
+    <div>
+      <p class="kicker">Captions, pop-ups and links</p>
+      <h2>Every clip ready to post. <span class="g">And ready to earn.</span></h2>
+      <div class="feat">
+        <div><strong>Auto captions</strong><span class="tag auto">Now</span><p>Word-by-word captions on every vertical clip, so it plays with the sound off.</p></div>
+        <div><strong>Your electronics on screen</strong><span class="tag auto">Now</span><p>Sonar and Lowrance data live on the broadcast, right where sponsors want to be seen.</p></div>
+        <div><strong>Auto pop-ups</strong><span class="tag auto">Now</span><p>Product cards that show up on screen when the bait, rod or gear is in play.</p></div>
+        <div><strong>Affiliate links</strong><span class="tag auto">Now</span><p>Your links attached to the clips and the show, so the gear you already use pays you back.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="who" style="padding-top:clamp(28px,4vw,56px)">
+  <div class="wrap">
+    <h2>Built for people who fish for a living</h2>
+    <div class="who">
+      <div><h3>Tournament anglers</h3><p>Give fans and sponsors the whole day, not a recap three weeks later.</p></div>
+      <div><h3>Guides</h3><p>Every client's big fish becomes a clip you can post that night.</p></div>
+      <div><h3>Sponsors and brands</h3><p>Your electronics and baits on screen while the fish eats.</p></div>
+      <div><h3>Tournament directors</h3><p>More than one boat captured on the same day.</p></div>
+    </div>
+    <h2 style="margin-top:clamp(40px,6vw,72px)">Coming next</h2>
+    <div class="soon">
+      <div class="soonc"><span class="tag soon">Coming soon</span><h3>Go live yourself</h3><p>Tap Go Live and Stop from the boat.</p></div>
+      <div class="soonc"><span class="tag soon">Coming soon</span><h3>Phone as the studio</h3><p>A lighter setup that runs from an Android phone.</p></div>
+      <div class="soonc"><span class="tag soon">Coming soon</span><h3>Tournament screen</h3><p>Several boats and live standings on one broadcast.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band cta" id="book">
+  <div class="wrap cta-grid">
+    <div>
+      <h2>Don't let the next one go unrecorded.</h2>
+      <p class="l">Every day you fish without it is a day nobody saw and nothing to post. Tell us about your boat and we'll show you the full catch and what your setup would look like.</p>
+      <p class="direct">Or email Brody directly: <a href="mailto:brody@fishindy.com">brody@fishindy.com</a></p>
+    </div>
+    <form id="f" novalidate>
+      <label for="fn">Your name<input id="fn" name="name" autocomplete="name" required></label>
+      <label for="fb">Boat and electronics<input id="fb" name="boat" placeholder="Boat, Lowrance or other unit"></label>
+      <label for="fw">What you fish<select id="fw" name="what"><option>Tournaments</option><option>Guide trips</option><option>Content and sponsors</option><option>I run a tournament</option></select></label>
+      <label for="fm">Anything else<textarea id="fm" name="msg" placeholder="Cameras you want, when you want to start, how many boats"></textarea></label>
+      <button class="btn go" type="submit">Get your boat set up</button>
+      <div class="out-msg" id="om" role="status"></div>
+      <p class="form-note">This builds your note for you. Copy it into an email or text to Brody.</p>
+    </form>
+  </div>
+</section>
+
+<footer class="band" style="padding-block:28px">
+  <div class="wrap foot"><img src="assets/castnet-logo.png" alt="CastNET" width="1000" height="200"><span>Frames on this page are from real CastNET streams.</span></div>
+</footer>
+
+<script>
+{
+const cab=document.getElementById('cab'),outs=document.getElementById('outs'),wall=cab&&cab.closest('.wall');
+const draw=()=>{
+  if(!cab||!cab.parentElement.offsetWidth)return;
+  const box=cab.getBoundingClientRect(),W=box.width,H=box.height;
+  const mon=wall.querySelector('.screen').getBoundingClientRect();
+  const y0=mon.top+mon.height/2-box.top;
+  const ps=[...outs.children].map(o=>{const r=o.getBoundingClientRect();const y=r.top+r.height/2-box.top;return `M0 ${y0} C ${W*.55} ${y0}, ${W*.45} ${y}, ${W} ${y}`;});
+  cab.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  cab.innerHTML=ps.map(d=>`<path d="${d}"/>`).join('')+ps.map(d=>`<path class="p" d="${d}"/>`).join('');
+};
+const ro=new ResizeObserver(draw);
+if(wall)ro.observe(wall);
+const f=document.getElementById('f'),om=document.getElementById('om');
+f.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const v=id=>document.getElementById(id).value.trim();
+  if(!v('fn')){document.getElementById('fn').focus();return;}
+  const txt=`Hey Brody, it's ${v('fn')}. I want my boat set up with CastNET.\nBoat: ${v('fb')||'not sure yet'}\nI fish: ${v('fw')}${v('fm')?'\n'+v('fm'):''}`;
+  om.textContent=txt;om.classList.add('on');
+  try{await navigator.clipboard.writeText(txt);om.textContent=txt+'\n\nCopied. Paste it into an email to brody@fishindy.com.';}catch(err){om.textContent=txt+'\n\nSelect and copy this, then send it to brody@fishindy.com.';}
+});
+}
+</script>
+</body>
+</html>
