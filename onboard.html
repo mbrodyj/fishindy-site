@@ -2106,6 +2106,31 @@
             document.getElementById('btn-submit').disabled = !(terms && access && legalName && sigHasContent);
         }
 
+        // ===== SEND: signed applications go to CastNET Supabase (insert only, nobody can read them back with this key) =====
+        const SB_URL = 'https://jzljhwnyfxpyzidulqrc.supabase.co';
+        const SB_KEY = 'sb_publishable_uoVuYxR3y7xSJ4jCnZwEYw_jUg7yrzs';
+        async function sendSubmission(p) {
+            if (!p._angler_id) p._angler_id = 'web-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
+            const data = Object.assign({}, p); delete data.signature_data;
+            const row = {
+                angler_id: p._angler_id,
+                name: (p.name || p.legal_name || p.nda_name || 'Unknown').slice(0, 200),
+                email: p.email || null, phone: p.phone || null,
+                tier: p.tier || null, deposit_amount: Number(p.deposit_amount) || 0,
+                data: data,
+                signature_data: p.signature_data || null,
+                legal_name: p.legal_name || null, signed_at: p.signed_at || null,
+                nda_accepted: !!p.nda_accepted, nda_name: p.nda_name || null, nda_accepted_at: p.nda_accepted_at || null,
+                user_agent: (navigator.userAgent || '').slice(0, 300)
+            };
+            const resp = await fetch(SB_URL + '/rest/v1/onboard_submissions', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Prefer': 'return=minimal' },
+                body: JSON.stringify(row)
+            });
+            return resp.ok;
+        }
+
         // ===== SUBMIT =====
         async function submitOnboarding() {
             const btn = document.getElementById('btn-submit');
@@ -2140,22 +2165,16 @@
                 signed_at: new Date().toISOString()
             };
 
+            // Keep a copy in this browser no matter what, as a backup.
+            try { saveBackup(payload); } catch (e) {}
             try {
-                const resp = await fetch('/api/onboard/submit', {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify(payload)
-                });
-
-                if (resp.ok) {
+                const ok = await sendSubmission(payload);
+                if (ok) {
                     document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
                     document.querySelector('.stepper').style.display = 'none';
                     document.getElementById('success-panel').classList.add('show');
                 } else {
-                    const err = await resp.json();
-                    alert('Submission failed: ' + (err.error || 'Unknown error'));
-                    btn.disabled = false;
-                    btn.textContent = 'SIGN & SUBMIT APPLICATION';
+                    throw new Error('not saved');
                 }
             } catch (e) {
                 // OFFLINE MODE: save to localStorage, sync when HQ comes back
@@ -2174,6 +2193,15 @@
         // ===== OFFLINE QUEUE — survives page reloads, app updates, HQ downtime =====
         const OFFLINE_KEY = 'castnet_onboard_queue';
 
+        function saveBackup(payload) {
+            const k = 'castnet_onboard_backup';
+            const list = JSON.parse(localStorage.getItem(k) || '[]');
+            const copy = Object.assign({}, payload, { _saved_at: new Date().toISOString() });
+            delete copy.signature_data;
+            list.push(copy);
+            localStorage.setItem(k, JSON.stringify(list.slice(-5)));
+        }
+
         function saveOffline(payload) {
             const queue = JSON.parse(localStorage.getItem(OFFLINE_KEY) || '[]');
             payload._queued_at = new Date().toISOString();
@@ -2190,12 +2218,8 @@
 
             for (const item of pending) {
                 try {
-                    const resp = await fetch('/api/onboard/submit', {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(item)
-                    });
-                    if (resp.ok) {
+                    const ok = await sendSubmission(item);
+                    if (ok) {
                         item._synced = true;
                         item._synced_at = new Date().toISOString();
                         console.log('[ONBOARD] Synced:', item.name);
