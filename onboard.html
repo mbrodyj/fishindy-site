@@ -1277,7 +1277,7 @@
                             <label>Full Name <span class="required">*</span></label>
                             <input type="text" id="f-name" placeholder="Logan Parks" required>
                         </div>
-                        <div class="form-group">
+                        <div class="form-group" hidden>
                             <label>Tournament Circuit / League</label>
                             <input type="text" id="f-circuit" placeholder="e.g. Bass Pro Tour, local club, etc.">
                         </div>
@@ -1299,7 +1299,7 @@
                         <input type="text" id="f-address" placeholder="123 Main St, City, State ZIP">
                     </div>
 
-                    <div class="form-row">
+                    <div class="form-row" hidden>
                         <div class="form-group">
                             <label>Instagram Handle</label>
                             <input type="text" id="f-ig" placeholder="@anglerhandle">
@@ -1310,7 +1310,7 @@
                         </div>
                     </div>
 
-                    <div class="form-row">
+                    <div class="form-row" hidden>
                         <div class="form-group">
                             <label>Facebook Page</label>
                             <input type="url" id="f-fb" placeholder="https://facebook.com/page">
@@ -1333,8 +1333,10 @@
         <!-- ===== PAGE 3: SETUP DETAILS ===== -->
         <div class="page" id="page-3">
             <div class="section fade-in">
-                <div class="section-header"><span class="step-num">3</span> STREAM SETUP DETAILS</div>
+                <div class="section-header"><span class="step-num">3</span> YOUR SETUP</div>
                 <div class="section-body">
+                    <div id="aq-onboard"></div>
+                    <div hidden>
                     <div class="form-group">
                         <label>Boat Make / Model</label>
                         <input type="text" id="f-boat" placeholder="e.g., Skeeter FXR20, Ranger Z520R">
@@ -1377,6 +1379,7 @@
                         <textarea id="f-notes" placeholder="Special requirements, existing equipment, schedule constraints, etc."></textarea>
                     </div>
 
+                    </div>
                     <div class="nav-row">
                         <button class="btn btn-outline" onclick="nextPage(2)">BACK</button>
                         <button class="btn btn-primary" onclick="nextPage(4)">REVIEW AGREEMENT</button>
@@ -2216,5 +2219,31 @@
         });
     </script>
 <script src="/assets/tracker.js" defer></script>
+
+    <script src="/assets/angler-quiz.js"></script>
+    <script>
+    (function(){
+      var el=document.getElementById('aq-onboard'); if(!el||!window.AnglerQuiz) return;
+      el.style.cssText='--aq-accent:var(--neon);--aq-ink:var(--text);--aq-soft:var(--text-dim);--aq-panel:rgba(255,255,255,.03);--aq-line:var(--border-bright);--aq-font:var(--font-body);--aq-head:var(--font-display);margin-bottom:8px';
+      var $=function(id){return document.getElementById(id)};
+      var list=function(v){return Array.isArray(v)?v:(v?[v]:[])};
+      var NET={'Starlink Mini':'starlink','Starlink standard dish':'starlink','Phone hotspot':'hotspot','Cell router (Pepwave, Cradlepoint)':'dedicated'};
+      function apply(a){
+        $('f-circuit').value=list(a.circuit).join(', ');
+        $('f-boat').value=[a.boatBrand,a.boatLen].filter(Boolean).join(' ');
+        if(a.camCount)$('f-cameras').value=a.camCount;
+        $('f-cam-desc').value=list(a.angles).map(function(x,i){return (i+1)+'. '+x}).join('\n');
+        $('f-internet').value=NET[a.net]||'other';
+        $('f-sponsors').value=list(a.sponsors).filter(function(x){return x!=='None yet'}).join('\n');
+        var h=a.handles||{};
+        $('f-ig').value=h.Instagram||''; $('f-yt').value=h.YouTube||''; $('f-fb').value=h.Facebook||''; $('f-tt').value=h.TikTok||'';
+        var extra=[a.electronics&&'Electronics: '+list(a.electronics).join(', '),a.console&&'Console screen: '+a.console,a.bow&&'Bow screens: '+a.bow,a.ffs&&'Forward facing sonar: '+a.ffs,
+          a.camsOwned&&'Cameras owned: '+list(a.camsOwned).join(', '),a.net&&'Boat internet: '+a.net,a.platforms&&'Posts on: '+list(a.platforms).join(', ')].filter(Boolean);
+        $('f-notes').value=extra.join('\n')+(a.notes?'\n\n'+a.notes:'');
+      }
+      AnglerQuiz.mount(el,{questions:['circuit','boatBrand','boatLen','electronics','console','bow','ffs','camsOwned','camCount','angles','net','platforms','handles','sponsors','notes'],
+        start:'first',focus:false,doneLabel:'Looks right, review agreement',onChange:apply,onDone:function(a){apply(a);nextPage(4)}});
+    })();
+    </script>
 </body>
 </html>
