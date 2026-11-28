@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Shawn's clip review</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@600;700&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f6f2,#070a0b);--bg2:light-dark(#e6ede4,#0d1316);--panel:light-dark(#ffffff,#121a1e);
+--line:light-dark(#cfdacb,#22313a);--ink:light-dark(#111a14,#ededed);--soft:light-dark(#4b5a50,#a3adb3);
+--green:light-dark(#3c8a12,#74d62a);--cyan:light-dark(#0a7f93,#2fd6ee);--warn:light-dark(#9a5b00,#ffb02e)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.55 Barlow,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Rajdhani,Barlow,sans-serif;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,52px)}h2{font-size:32px;margin-bottom:6px}h3{font-size:21px}
+a{color:var(--cyan)}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1100px;margin:0 auto}
+.hero{background:linear-gradient(180deg,light-dark(#dfeee0,#0b1a16),var(--bg));padding-bottom:0}
+.brand{font:700 15px Rajdhani,sans-serif;color:var(--green);letter-spacing:.02em;margin-bottom:14px}
+.intro{max-width:62ch;color:var(--soft);font-size:18px;margin:14px 0 22px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:600 16px Barlow,sans-serif;text-decoration:none;cursor:pointer}
+.btn.go{background:var(--green);border-color:var(--green);color:light-dark(#fff,#071006)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+.scene{display:block;width:100%;height:clamp(150px,22vw,230px);margin-top:26px}
+.notice{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:10px;padding:12px 16px;margin:0 0 10px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:16px}
+.step{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.step b{display:block;font:700 20px Rajdhani,sans-serif;margin-bottom:4px}
+.step span{color:var(--soft)}
+.group{margin-top:28px}.group>p{color:var(--soft);margin:2px 0 10px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.item h3 a{color:var(--ink)}.item .what{margin:4px 0 2px}.item .how{color:var(--soft);font-size:15px}
+.tag{font:600 13px Barlow,sans-serif;padding:4px 10px;border-radius:99px;white-space:nowrap;border:1px solid currentColor}
+.tag.live{color:var(--green)}.tag.brody{color:var(--cyan)}.tag.soon{color:var(--warn)}
+.tours{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:16px}
+.tour{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.tour ol{margin:10px 0 0;padding-left:22px}.tour li{margin:6px 0}
+.ts{background:var(--bg2)}
+.ts .card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;max-width:760px}
+.ts ol{padding-left:22px}.ts li{margin:6px 0}
+form{max-width:720px;display:grid;gap:14px;margin-top:16px}
+label{display:grid;gap:5px;font-weight:600}
+label small{font-weight:400;color:var(--soft)}
+input,select,textarea{font:16px Barlow,sans-serif;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:11px 12px;min-height:44px;width:100%}
+textarea{min-height:88px;resize:vertical}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.safe{border:1px dashed var(--line);border-radius:10px;padding:10px 14px;color:var(--soft);margin:12px 0 0;max-width:720px}
+.out{display:none;max-width:720px;margin-top:14px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.out pre{white-space:pre-wrap;font:14px/1.5 ui-monospace,Menlo,monospace;margin:10px 0;color:var(--soft)}
+.stat{font-weight:600}
+footer{color:var(--soft);font-size:15px}
+@media(max-width:760px){.steps,.tours,.two{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start}}
+@media(prefers-reduced-motion:no-preference){.arc{animation:pulse 3s ease-in-out infinite}.arc:nth-of-type(2){animation-delay:.5s}.arc:nth-of-type(3){animation-delay:1s}@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}}
+
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar .btn[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.count{color:var(--soft);margin-left:auto}
+.day{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.clip.done{border-color:var(--green)}
+.vid{position:relative;aspect-ratio:9/16;background:var(--bg2);border:0;padding:0;cursor:pointer;width:100%;display:block}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.play{position:absolute;inset:auto 0 0 0;padding:10px;font:700 15px Barlow,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:left}
+.body{padding:12px;display:grid;gap:10px}
+.body h3{font-size:19px}.body .sub{color:var(--soft);font-size:14px;margin-top:2px}
+.stars{display:flex;gap:4px}
+.stars button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:8px;font:700 17px Barlow,sans-serif;cursor:pointer}
+.stars button.on{background:var(--warn);border-color:var(--warn);color:light-dark(#fff,#1a1000)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pick button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.pick button.on[data-v=post]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#071006)}
+.pick button.on[data-v=keep]{background:var(--cyan);border-color:var(--cyan);color:light-dark(#fff,#04161a)}
+.pick button.on[data-v=cut]{background:light-dark(#b3261e,#ff6b5e);border-color:transparent;color:light-dark(#fff,#1a0503)}
+.body textarea{min-height:64px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center}
+.row .btn{min-height:40px;padding:0 14px;font-size:15px}
+.saved{color:var(--soft);font-size:14px}
+.open{font-size:14px}
+</style>
+</head>
+<body>
+<header class="band hero" style="padding-bottom:28px"><div class="wrap">
+  <div class="brand"><a href="../" style="color:inherit;text-decoration:none">CastNET</a> · <a href="../">Back to your welcome page</a></div>
+  <h1>Review your clips</h1>
+  <p class="intro">Tap a clip to watch it. Give it stars, pick Post, Keep or Cut, and add a note if you want something changed. Each one sends to Brody when you hit Save.</p>
+  <div class="bar" role="group" aria-label="Show">
+    <button class="btn" data-f="all" aria-pressed="true">All clips</button>
+    <button class="btn" data-f="todo" aria-pressed="false">Not reviewed yet</button>
+    <button class="btn" data-f="post" aria-pressed="false">Marked Post</button>
+    <a class="btn" href="https://drive.google.com/drive/folders/1sX9-WB9eTzdjAl62PXWvGa-dYBMPIMPP" target="_blank" rel="noopener">Open the Drive folder</a>
+    <span class="count" id="count"></span>
+  </div>
+</div></header>
+<main class="band" style="padding-top:0"><div class="wrap" id="days"></div>
+<div class="wrap"><div class="out" id="out" style="display:block;margin-top:30px">
+  <div class="stat">Saving not working?</div>
+  <p style="color:var(--soft);margin:6px 0 10px">Copy all your reviews and text them to Brody, or email them.</p>
+  <div class="btns"><button class="btn" id="copyall" type="button">Copy all my reviews</button><a class="btn" id="mailall" href="mailto:brody@fishindy.com">Email them to Brody</a></div>
+</div></div></main>
+<footer class="band" style="padding-top:0"><div class="wrap">Questions? <a href="mailto:brody@fishindy.com">brody@fishindy.com</a></div></footer>
+<script type="application/json" id="clips">[{"id": "1ta7odZS_bT9Cf7pPxAAYfH8oAvs8PblG", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "11:34 AM", "label": ""}, {"id": "1SjbZ6gxgfdMRl-1KXx9Vnu0EE98ozMH7", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "11:59 AM", "label": ""}, {"id": "1FLdjEvGi5ur5U_wQiGADle-M_KQAGyCa", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "12:29 PM", "label": ""}, {"id": "1sxq2dw22oRPVTl1WnDa6uK-CxUgEJiTb", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "1:25 PM", "label": ""}, {"id": "1PXOFdJBw5CjuWrIGky5lxCDU7vwwOhpQ", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "3:43 PM", "label": ""}, {"id": "12RU2cOaEJyz3A60fIpOzXPKnAJEg04od", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "4:58 PM", "label": ""}, {"id": "1oawOBdDnIQMUBOHx50Z52uNcOJoWME2v", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "5:08 PM", "label": ""}, {"id": "19res2_VNxqH6WlaSb8bYZAeFNJr0VwlI", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "5:28 PM", "label": ""}, {"id": "1btb2G9O29HMb9l8vf4hJyPHdEjCarPbX", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "Full day", "label": "Day vlog"}, {"id": "11STMyKyqqhHI-h0G6YZraKvAr7hfpUFW", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "3:00 PM", "label": ""}, {"id": "13LLrfM5BZtkschQJroIGjFHRS6sboXGC", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "4:05 PM", "label": ""}, {"id": "1B5O8ezz-e0BTGAieo7b9pHyf40oAomTT", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "4:56 PM", "label": ""}, {"id": "1ChM9eq35fxN7jLioy8qPrHmnePuHyrgH", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "5:34 PM", "label": ""}, {"id": "1SLGREWmSAmUJWKVQM0-jWfiazlilLyCX", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "5:45 PM", "label": ""}, {"id": "1UXuFLlIfAo_VWXN41UslooiRUCXzMZIG", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:12 AM", "label": ""}, {"id": "14VMzjMf2hjPYCZ4BN_mLz9FrbXf4380o", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:29 AM", "label": "Big one on sonar"}, {"id": "1wv46-1vdo1tkq-tPHQwn3JF12D6gQ4jD", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:35 AM", "label": "Missed big fish"}, {"id": "1VNQdRZ8TVvY56Sp3cVL4X-XmX6lvWcLn", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:43 AM", "label": "Good bite, missed hookset"}, {"id": "1Wpd2H3dhWTbFFg58hsi2xuBt2gm9ORg4", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "11:35 AM", "label": ""}, {"id": "1TMdT0kd9_oDkv7INSx-q5ntaY7QYEwwX", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "2:10 PM", "label": "Missed a big one"}, {"id": "1I-bW4c6lmOCFUEq9kFbCmqSuQ30zDFdl", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "3:39 PM", "label": "Map page"}, {"id": "1r7wUfWmuQ3r5oz6Jcooxi_WVQn_z4CKU", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "3:50 PM", "label": "You caught a fish"}, {"id": "1rjki1CI_RT_ogLupJJGFFfJ9PRa-CRMb", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "4:11 PM", "label": "Got away"}, {"id": "1iVlq3jWOXjpW1XHnCQGR4cpn30k9MpLC", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "4:47 PM", "label": "That's a good one"}, {"id": "1wyHvqyzUtexxxXV8Tdm000N0erWTLOuK", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "Highlights", "label": "Highlight reel"}]</script>
+<script>
+{
+const SB_URL='https://jzljhwnyfxpyzidulqrc.supabase.co',SB_KEY='sb_publishable_uoVuYxR3y7xSJ4jCnZwEYw_jUg7yrzs';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clips=JSON.parse($('clips').textContent);
+const LS='shawn-reviews-v1';
+let R={};try{R=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem(LS,JSON.stringify(R))}catch(e){}};
+let filter='all';
+const name=c=>c.label?c.label:'Clip at '+c.time;
+const sub=c=>c.dayLabel+(c.label&&!/^(Full day|Highlights)$/.test(c.time)?' · '+c.time:'');
+function card(c){
+  const r=R[c.id]||{};
+  return '<article class="clip'+(r.savedAt?' done':'')+'" data-id="'+esc(c.id)+'">'+
+   '<button class="vid" type="button" aria-label="Play '+esc(name(c))+'"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(c.id)+'&sz=w400"><span class="play">▶ Play</span></button>'+
+   '<div class="body"><div><h3>'+esc(name(c))+'</h3><div class="sub">'+esc(sub(c))+'</div></div>'+
+   '<div class="stars" role="group" aria-label="Stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-s="'+n+'" class="'+((r.rating||0)>=n?'on':'')+'" aria-label="'+n+' stars">★</button>').join('')+'</div>'+
+   '<div class="pick" role="group" aria-label="Post, keep or cut">'+[['post','Post'],['keep','Keep'],['cut','Cut']].map(([v,l])=>'<button type="button" data-v="'+v+'" class="'+(r.verdict===v?'on':'')+'" aria-pressed="'+(r.verdict===v)+'">'+l+'</button>').join('')+'</div>'+
+   '<textarea aria-label="Note for Brody" placeholder="Note for Brody (optional)" maxlength="2000">'+esc(r.comment||'')+'</textarea>'+
+   '<div class="row"><button class="btn go" type="button" data-save>Save</button><span class="saved">'+(r.savedAt?'Sent to Brody':'')+'</span></div>'+
+   '<a class="open" href="https://drive.google.com/file/d/'+encodeURIComponent(c.id)+'/view" target="_blank" rel="noopener">Open in Drive</a></div></article>';
+}
+function render(){
+  const days=[...new Set(clips.map(c=>c.day))];
+  const show=c=>filter==='all'||(filter==='todo'&&!(R[c.id]||{}).savedAt)||(filter==='post'&&(R[c.id]||{}).verdict==='post');
+  $('days').innerHTML=days.map(d=>{const cs=clips.filter(c=>c.day===d&&show(c));if(!cs.length)return'';return '<section class="day"><h2>'+esc(cs[0].dayLabel)+'</h2><div class="grid">'+cs.map(card).join('')+'</div></section>'}).join('')||'<p style="margin-top:24px;color:var(--soft)">Nothing here yet.</p>';
+  const done=clips.filter(c=>(R[c.id]||{}).savedAt).length;
+  $('count').textContent=done+' of '+clips.length+' reviewed';
+  const txt=summary();$('mailall').href='mailto:brody@fishindy.com?subject='+encodeURIComponent('Clip reviews from Shawn')+'&body='+encodeURIComponent(txt);
+}
+function summary(){return 'Clip reviews from Shawn\n'+clips.filter(c=>R[c.id]&&(R[c.id].rating||R[c.id].verdict||R[c.id].comment)).map(c=>{const r=R[c.id];return '- '+c.dayLabel+' '+name(c)+(c.label?' ('+c.time+')':'')+': '+(r.rating?r.rating+' stars ':'')+(r.verdict?r.verdict.toUpperCase()+' ':'')+(r.comment?'"'+r.comment+'"':'')}).join('\n')}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));render()});
+$('days').addEventListener('click',async e=>{
+  const card=e.target.closest('.clip');if(!card)return;const id=card.dataset.id;const r=R[id]=R[id]||{};
+  const vid=e.target.closest('.vid');
+  if(vid){const d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Clip player"></iframe>';vid.replaceWith(d);return}
+  const s=e.target.closest('[data-s]');if(s){r.rating=+s.dataset.s;card.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s<=r.rating));store();return}
+  const v=e.target.closest('[data-v]');if(v){r.verdict=r.verdict===v.dataset.v?null:v.dataset.v;card.querySelectorAll('[data-v]').forEach(b=>{b.classList.toggle('on',b.dataset.v===r.verdict);b.setAttribute('aria-pressed',b.dataset.v===r.verdict)});store();return}
+  if(e.target.closest('[data-save]')){
+    r.comment=card.querySelector('textarea').value.trim().slice(0,2000);store();
+    const st=card.querySelector('.saved');
+    if(!r.rating&&!r.verdict&&!r.comment){st.textContent='Pick stars, Post/Keep/Cut or write a note first.';return}
+    st.textContent='Saving...';
+    const c=clips.find(x=>x.id===id);
+    try{
+      const res=await fetch(SB_URL+'/rest/v1/shawn_feedback',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Prefer:'return=minimal'},body:JSON.stringify({kind:'review',clip_id:id,clip_name:(c.dayLabel+' '+name(c)).slice(0,200),rating:r.rating||null,verdict:r.verdict||null,comment:r.comment||null,page:'shawn/review'})});
+      if(!res.ok)throw new Error(res.status);
+      r.savedAt=Date.now();store();st.textContent='Sent to Brody';card.classList.add('done');
+      const done=clips.filter(c=>(R[c.id]||{}).savedAt).length;$('count').textContent=done+' of '+clips.length+' reviewed';
+      $('mailall').href='mailto:brody@fishindy.com?subject='+encodeURIComponent('Clip reviews from Shawn')+'&body='+encodeURIComponent(summary());
+    }catch(err){st.textContent='Didn\'t send. Use Copy all my reviews below.'}
+  }
+});
+$('days').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){const id=e.target.closest('.clip').dataset.id;(R[id]=R[id]||{}).comment=e.target.value.slice(0,2000);store()}});
+$('copyall').onclick=()=>{navigator.clipboard?.writeText(summary()).then(()=>{$('copyall').textContent='Copied'},()=>{$('copyall').textContent='Copy failed, use Email instead'})};
+render();
+}
+</script>
+</body>
+</html>
