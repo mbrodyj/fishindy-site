@@ -62,6 +62,34 @@ textarea{min-height:88px;resize:vertical}
 footer{color:var(--soft);font-size:15px}
 @media(max-width:760px){.steps,.tours,.two{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:minmax(0,1fr)}.tag{justify-self:start}}
 @media(prefers-reduced-motion:no-preference){.arc{animation:pulse 3s ease-in-out infinite}.arc:nth-of-type(2){animation-delay:.5s}.arc:nth-of-type(3){animation-delay:1s}@keyframes pulse{0%,100%{opacity:.25}50%{opacity:1}}}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.bar .btn[aria-pressed=true]{border-color:var(--green);color:var(--green)}
+.count{color:var(--soft);margin-left:auto}
+.day{margin-top:30px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:12px}
+.clip{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.clip.done{border-color:var(--green)}
+.vid{position:relative;aspect-ratio:9/16;background:var(--bg2);border:0;padding:0;cursor:pointer;width:100%;display:block}
+.vid img{width:100%;height:100%;object-fit:cover;display:block}
+.vid iframe{width:100%;height:100%;border:0;display:block}
+.play{position:absolute;inset:auto 0 0 0;padding:10px;font:700 15px Barlow,sans-serif;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.7));text-align:left}
+.body{padding:12px;display:grid;gap:10px}
+.body h3{font-size:19px}.body .sub{color:var(--soft);font-size:14px;margin-top:2px}
+.stars{display:flex;gap:4px}
+.stars button{flex:1;min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--soft);border-radius:8px;font:700 17px Barlow,sans-serif;cursor:pointer}
+.stars button.on{background:var(--warn);border-color:var(--warn);color:light-dark(#fff,#1a1000)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pick button{min-height:40px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;font:600 15px Barlow,sans-serif;cursor:pointer}
+.pick button.on[data-v=post]{background:var(--green);border-color:var(--green);color:light-dark(#fff,#071006)}
+.pick button.on[data-v=keep]{background:var(--cyan);border-color:var(--cyan);color:light-dark(#fff,#04161a)}
+.pick button.on[data-v=cut]{background:light-dark(#b3261e,#ff6b5e);border-color:transparent;color:light-dark(#fff,#1a0503)}
+.body textarea{min-height:64px;font-size:15px}
+.row{display:flex;gap:8px;align-items:center}
+.row .btn{min-height:40px;padding:0 14px;font-size:15px}
+.saved{color:var(--soft);font-size:14px}
+.open{font-size:14px}
+.ready .onboard{display:none}.only-ready{display:none}.ready .only-ready{display:revert}
+.ready #f,.ready #formintro{display:none}.ready.editing #f,.ready.editing #formintro{display:grid}.ready.editing #formintro{display:block}
 </style>
 </head>
 <body>
@@ -69,7 +97,7 @@ footer{color:var(--soft);font-size:15px}
   <div class="brand">CastNET</div>
   <h1 id="title">Welcome aboard, Shawn</h1>
   <p class="intro" id="intro"></p>
-  <div class="btns"><a class="btn go" href="#info">Fill out my info</a><a class="btn" href="review/">Review my clips</a><a class="btn" href="#access">See what's mine</a><a class="btn" href="#tour">Quick tour</a></div>
+  <div class="btns"><a class="btn go onboard" href="#info">Fill out my info</a><a class="btn" href="#clips">Review my clips</a><a class="btn" href="#access">My links</a><a class="btn onboard" href="#tour">Quick tour</a><a class="btn only-ready" href="#info" id="editinfo">Update my info</a></div>
   <svg class="scene" viewBox="0 0 1100 230" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Your boat on the lake sending its stream back to CastNET HQ">
     <defs><linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--cyan)" stop-opacity=".35"/><stop offset="1" stop-color="var(--cyan)" stop-opacity=".05"/></linearGradient></defs>
     <path d="M0 170 Q140 120 300 150 T620 140 T1100 135 V230 H0Z" fill="var(--green)" opacity=".18"/>
@@ -84,11 +112,31 @@ footer{color:var(--soft);font-size:15px}
 <main>
 <section class="band"><div class="wrap">
   <div id="notices"></div>
+  <div class="onboard">
   <h2>Start here</h2>
   <div class="steps">
     <div class="step"><b>1. Send your info</b><span>Fill out the form at the bottom so Brody can share folders and docs to the right email.</span></div>
     <div class="step"><b>2. Bookmark this page</b><span>New clips, links and updates land here, so you don't have to dig through texts.</span></div>
-    <div class="step"><b>3. Check your clips</b><span>Your show day folders are below. Tell Brody which ones you want posted.</span></div>
+    <div class="step"><b>3. Check your clips</b><span>Your clips are right below. Tap one to watch it and tell Brody Post, Keep or Cut.</span></div>
+  </div>
+  </div>
+</div></section>
+
+<section class="band" id="clips" style="padding-top:0"><div class="wrap">
+  <h2>Your clips</h2>
+  <p style="color:var(--soft);max-width:62ch;margin:4px 0 0">Tap a clip to watch it. Give it stars, pick Post, Keep or Cut, and add a note if you want something changed. Hit Save and it goes to Brody.</p>
+  <div class="bar" role="group" aria-label="Show">
+    <button class="btn" data-f="all" aria-pressed="true">All clips</button>
+    <button class="btn" data-f="todo" aria-pressed="false">Not reviewed yet</button>
+    <button class="btn" data-f="post" aria-pressed="false">Marked Post</button>
+    <a class="btn" href="https://drive.google.com/drive/folders/1sX9-WB9eTzdjAl62PXWvGa-dYBMPIMPP" target="_blank" rel="noopener">Open the Drive folder</a>
+    <span class="count" id="count"></span>
+  </div>
+  <div id="days"></div>
+  <div class="out" style="display:block;margin-top:24px">
+    <div class="stat">Saving not working?</div>
+    <p style="color:var(--soft);margin:6px 0 10px">Copy all your reviews and text them to Brody, or email them.</p>
+    <div class="btns"><button class="btn" id="copyall" type="button">Copy all my reviews</button><a class="btn" id="mailall" href="mailto:brody@fishindy.com">Email them to Brody</a></div>
   </div>
 </div></section>
 
@@ -102,7 +150,7 @@ footer{color:var(--soft);font-size:15px}
   <div class="tours" id="tours"></div>
 </div></section>
 
-<section class="band ts" id="tailscale"><div class="wrap">
+<section class="band ts onboard" id="tailscale"><div class="wrap">
   <h2>Do I need Tailscale?</h2>
   <div class="card">
     <p><b>Not on your phone right now.</b> Your boat PC is already on the CastNET network with Tailscale, and everything above opens in a normal browser.</p>
@@ -118,15 +166,16 @@ footer{color:var(--soft);font-size:15px}
 
 <section class="band" id="info"><div class="wrap">
   <h2>Your info</h2>
-  <p style="color:var(--soft);max-width:62ch;margin:4px 0 0">This is how Brody sets up your access. It takes about two minutes.</p>
-  <p class="safe">Don't put any passwords, PINs or codes here. Brody never needs them. Access comes from invites and shared links sent to the emails you list.</p>
+  <p class="only-ready" style="color:var(--soft);margin:4px 0 0">Brody has your info. <button class="btn" type="button" id="editbtn" style="margin-left:6px">Update it</button></p>
+  <div id="formintro"><p style="color:var(--soft);max-width:62ch;margin:4px 0 0">This is how Brody sets up your access. It takes about two minutes.</p>
+  <p class="safe">Don't put any passwords, PINs or codes here. Brody never needs them. Access comes from invites and shared links sent to the emails you list.</p></div>
   <form id="f" novalidate>
     <div class="two">
       <label>Your name<input id="name" autocomplete="name"></label>
       <label>Phone<input id="phone" type="tel" autocomplete="tel"></label>
     </div>
     <div class="two">
-      <label>Email<small>Your main email</small><input id="email" type="email" autocomplete="email"></label>
+      <label>Email<small>Your main email</small><input id="email" type="email" autocomplete="email" value="Shawn@armybassanglers.com"></label>
       <label>Google email<small>For Drive folders and clip sharing, if different</small><input id="gmail" type="email"></label>
     </div>
     <div class="two">
@@ -157,24 +206,27 @@ footer{color:var(--soft);font-size:15px}
 
 <footer class="band" style="padding-top:0"><div class="wrap">Questions? Email Brody at <span id="contact"></span>. <span id="upd"></span></div></footer>
 
-<script type="application/json" id="seed">{"meta": {"title": "Welcome aboard, Shawn", "intro": "Everything you use with CastNET lives here: your clips, your boat setup, what's coming next, and a quick form so Brody has your info. Brody keeps this page current, so bookmark it and check back.", "contact": "brody@fishindy.com", "updated": "Nov 28, 2026"}, "notices": [{"id": "n1", "order": 1, "text": "First thing: fill out the info form at the bottom so Brody can share your folders and docs to the right email."}, {"id": "n2", "order": 2, "text": "New: review your clips and tell Brody which ones to post."}], "access": [{"id": "a00", "order": 1, "group": "clips", "name": "All your clips", "url": "https://drive.google.com/drive/folders/1sX9-WB9eTzdjAl62PXWvGa-dYBMPIMPP", "what": "One folder with every finished clip from your boat feed, one subfolder per day.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a13", "order": 1.5, "group": "clips", "name": "Review your clips", "url": "https://fishindy.com/shawn/review/", "what": "Watch every clip, give it stars, pick Post, Keep or Cut, and leave Brody a note.", "how": "Public page, no sign in. Each review sends to Brody when you hit Save.", "status": "live"}, {"id": "a01", "order": 2, "group": "clips", "name": "Show day clips, Nov 24", "url": "https://drive.google.com/drive/folders/1ioBk9HBwPH_nIpQxNc4rkgu7vHlJ1E2R", "what": "8 vertical clips from your Nov 24 stream, plus the full day vlog in the DayVlog folder.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a02", "order": 3, "group": "clips", "name": "Show day clips, Nov 23", "url": "https://drive.google.com/drive/folders/12qJNWdao9UqhnVgxX80_5xU6ZKzVL0IV", "what": "5 vertical clips from your Nov 23 stream.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a03", "order": 4, "group": "clips", "name": "First stream clips, Nov 21", "url": "https://drive.google.com/drive/folders/1gJezsILniNKuk4KxyfskghhBzvGLHLbu", "what": "8 vertical clips from your first CastNET stream.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a04", "order": 5, "group": "clips", "name": "Big bass clip", "url": "https://drive.google.com/file/d/17n-5eVD4gH-o5t9WsS4K4mDQ6iWrA9pX/view", "what": "The big bass clip from the CastNET marketing set.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a05", "order": 5, "group": "boat", "name": "Your boat remote", "url": "", "what": "Your phone control page on show days, for your boat's cameras and preview.", "how": "Opens from the private event link Brody sends you before a show day. The plain page does nothing without that link.", "status": "brody"}, {"id": "a06", "order": 6, "group": "boat", "name": "Sonar overlay", "url": "", "what": "Puts depth and water temp from your Lowrance HDS Pro on the stream.", "how": "Already running on your boat PC. Nothing to open. Keep the HDS Pro on and on the boat network.", "status": "live"}, {"id": "a07", "order": 7, "group": "boat", "name": "Boat PC on the CastNET network", "url": "", "what": "How Brody reaches your boat PC to run the show and fix things remotely.", "how": "Already set up with Tailscale. Leave the PC powered and Tailscale running on show days.", "status": "live"}, {"id": "a08", "order": 8, "group": "look", "name": "CastNET Live From the Boat", "url": "https://fishindy.com/live/", "what": "CastNET's public page. Your stream shows up on it.", "how": "Public, no sign in. Tell Brody if you want anything on it changed.", "status": "live"}, {"id": "a09", "order": 9, "group": "look", "name": "Sonar Lab", "url": "https://sonar-lab.vercel.app", "what": "Brody's sonar log and waypoint viewer.", "how": "Public page. Ask Brody before uploading any of your own logs.", "status": "live"}, {"id": "a10", "order": 10, "group": "soon", "name": "Connect your channels", "url": "https://go.castnet.cc/connect/shawn", "what": "Links your YouTube or Facebook so streams can go out on your own channel.", "how": "Do this with Brody on a call. It only loads while CastNET HQ is online.", "status": "brody"}, {"id": "a11", "order": 11, "group": "soon", "name": "Show control page", "url": "", "what": "Brody's control view of your boat's stream.", "how": "Your own access isn't set up yet. Brody will send it when it's ready.", "status": "soon"}, {"id": "a12", "order": 12, "group": "soon", "name": "Streaming kit and partnership docs", "url": "", "what": "The kit list and how the partnership works.", "how": "Brody will share these to the email you put in the form.", "status": "soon"}], "tour": [{"id": "t1", "order": 1, "title": "Your clips", "steps": ["All your clips folder has every clip, one subfolder per day.", "Every show day gets its own Drive folder, named Live and the date.", "Clips are vertical and cut around each catch, ready for Reels, TikTok and Shorts.", "The full day vlog sits in the DayVlog folder inside that day's folder.", "New folders show up here after each show day.", "Want one posted, cut differently or bleeped? Tell Brody which clip."]}, {"id": "t2", "order": 2, "title": "Show day", "steps": ["Before a show day, Brody sends you a private event link.", "Open it on your phone. That's your boat remote for the day.", "Brody starts and stops the stream from HQ.", "Your sonar overlay comes on by itself while the HDS Pro is on.", "HQ records everything, so your clips come out of the same day."]}]}</script>
+<script type="application/json" id="seed">{"meta": {"title": "Welcome aboard, Shawn", "intro": "Everything you use with CastNET lives here: your clips, your boat setup, what's coming next, and a quick form so Brody has your info. Brody keeps this page current, so bookmark it and check back.", "contact": "brody@fishindy.com", "updated": "Nov 28, 2026", "readyIntro": "Your clips, your links and everything Brody sets up for you, all in one spot. Check back after each show day."}, "notices": [{"id": "n1", "order": 1, "text": "First thing: fill out the info form at the bottom so Brody can share your folders and docs to the right email.", "when": "onboard"}], "access": [{"id": "a00", "order": 1, "group": "clips", "name": "All your clips", "url": "https://drive.google.com/drive/folders/1sX9-WB9eTzdjAl62PXWvGa-dYBMPIMPP", "what": "One folder with every finished clip from your boat feed, one subfolder per day.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a01", "order": 2, "group": "clips", "name": "Show day clips, Nov 24", "url": "https://drive.google.com/drive/folders/1ioBk9HBwPH_nIpQxNc4rkgu7vHlJ1E2R", "what": "8 vertical clips from your Nov 24 stream, plus the full day vlog in the DayVlog folder.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a02", "order": 3, "group": "clips", "name": "Show day clips, Nov 23", "url": "https://drive.google.com/drive/folders/12qJNWdao9UqhnVgxX80_5xU6ZKzVL0IV", "what": "5 vertical clips from your Nov 23 stream.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a03", "order": 4, "group": "clips", "name": "First stream clips, Nov 21", "url": "https://drive.google.com/drive/folders/1gJezsILniNKuk4KxyfskghhBzvGLHLbu", "what": "8 vertical clips from your first CastNET stream.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a04", "order": 5, "group": "clips", "name": "Big bass clip", "url": "https://drive.google.com/file/d/17n-5eVD4gH-o5t9WsS4K4mDQ6iWrA9pX/view", "what": "The big bass clip from the CastNET marketing set.", "how": "Opens in Google Drive. Anyone with the link can watch.", "status": "live"}, {"id": "a05", "order": 5, "group": "boat", "name": "Your boat remote", "url": "", "what": "Your phone control page on show days, for your boat's cameras and preview.", "how": "Opens from the private event link Brody sends you before a show day. The plain page does nothing without that link.", "status": "brody"}, {"id": "a06", "order": 6, "group": "boat", "name": "Sonar overlay", "url": "", "what": "Puts depth and water temp from your Lowrance HDS Pro on the stream.", "how": "Already running on your boat PC. Nothing to open. Keep the HDS Pro on and on the boat network.", "status": "live"}, {"id": "a07", "order": 7, "group": "boat", "name": "Boat PC on the CastNET network", "url": "", "what": "How Brody reaches your boat PC to run the show and fix things remotely.", "how": "Already set up with Tailscale. Leave the PC powered and Tailscale running on show days.", "status": "live"}, {"id": "a08", "order": 8, "group": "look", "name": "CastNET Live From the Boat", "url": "https://fishindy.com/live/", "what": "CastNET's public page. Your stream shows up on it.", "how": "Public, no sign in. Tell Brody if you want anything on it changed.", "status": "live"}, {"id": "a09", "order": 9, "group": "look", "name": "Sonar Lab", "url": "https://sonar-lab.vercel.app", "what": "Brody's sonar log and waypoint viewer.", "how": "Public page. Ask Brody before uploading any of your own logs.", "status": "live"}, {"id": "a10", "order": 10, "group": "soon", "name": "Connect your channels", "url": "https://go.castnet.cc/connect/shawn", "what": "Links your YouTube or Facebook so streams can go out on your own channel.", "how": "Do this with Brody on a call. It only loads while CastNET HQ is online.", "status": "brody"}, {"id": "a11", "order": 11, "group": "soon", "name": "Show control page", "url": "", "what": "Brody's control view of your boat's stream.", "how": "Your own access isn't set up yet. Brody will send it when it's ready.", "status": "soon"}, {"id": "a12", "order": 12, "group": "soon", "name": "Streaming kit and partnership docs", "url": "", "what": "The kit list and how the partnership works.", "how": "Brody will share these to the email you put in the form.", "status": "soon"}], "tour": [{"id": "t1", "order": 1, "title": "Your clips", "steps": ["Your clips are at the top of this page, newest day first. The Drive folder has the same clips.", "Every show day gets its own Drive folder, named Live and the date.", "Clips are vertical and cut around each catch, ready for Reels, TikTok and Shorts.", "The full day vlog sits in the DayVlog folder inside that day's folder.", "New folders show up here after each show day.", "Want one posted, cut differently or bleeped? Tell Brody which clip."]}, {"id": "t2", "order": 2, "title": "Show day", "steps": ["Before a show day, Brody sends you a private event link.", "Open it on your phone. That's your boat remote for the day.", "Brody starts and stops the stream from HQ.", "Your sonar overlay comes on by itself while the HDS Pro is on.", "HQ records everything, so your clips come out of the same day."]}]}</script>
+<script type="application/json" id="clipdata">[{"id": "1ta7odZS_bT9Cf7pPxAAYfH8oAvs8PblG", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "11:34 AM", "label": ""}, {"id": "1SjbZ6gxgfdMRl-1KXx9Vnu0EE98ozMH7", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "11:59 AM", "label": ""}, {"id": "1FLdjEvGi5ur5U_wQiGADle-M_KQAGyCa", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "12:29 PM", "label": ""}, {"id": "1sxq2dw22oRPVTl1WnDa6uK-CxUgEJiTb", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "1:25 PM", "label": ""}, {"id": "1PXOFdJBw5CjuWrIGky5lxCDU7vwwOhpQ", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "3:43 PM", "label": ""}, {"id": "12RU2cOaEJyz3A60fIpOzXPKnAJEg04od", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "4:58 PM", "label": ""}, {"id": "1oawOBdDnIQMUBOHx50Z52uNcOJoWME2v", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "5:08 PM", "label": ""}, {"id": "19res2_VNxqH6WlaSb8bYZAeFNJr0VwlI", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "5:28 PM", "label": ""}, {"id": "1btb2G9O29HMb9l8vf4hJyPHdEjCarPbX", "day": "2026-11-24", "dayLabel": "Nov 24", "time": "Full day", "label": "Day vlog"}, {"id": "11STMyKyqqhHI-h0G6YZraKvAr7hfpUFW", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "3:00 PM", "label": ""}, {"id": "13LLrfM5BZtkschQJroIGjFHRS6sboXGC", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "4:05 PM", "label": ""}, {"id": "1B5O8ezz-e0BTGAieo7b9pHyf40oAomTT", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "4:56 PM", "label": ""}, {"id": "1ChM9eq35fxN7jLioy8qPrHmnePuHyrgH", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "5:34 PM", "label": ""}, {"id": "1SLGREWmSAmUJWKVQM0-jWfiazlilLyCX", "day": "2026-11-23", "dayLabel": "Nov 23", "time": "5:45 PM", "label": ""}, {"id": "1UXuFLlIfAo_VWXN41UslooiRUCXzMZIG", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:12 AM", "label": ""}, {"id": "14VMzjMf2hjPYCZ4BN_mLz9FrbXf4380o", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:29 AM", "label": "Big one on sonar"}, {"id": "1wv46-1vdo1tkq-tPHQwn3JF12D6gQ4jD", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:35 AM", "label": "Missed big fish"}, {"id": "1VNQdRZ8TVvY56Sp3cVL4X-XmX6lvWcLn", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "10:43 AM", "label": "Good bite, missed hookset"}, {"id": "1Wpd2H3dhWTbFFg58hsi2xuBt2gm9ORg4", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "11:35 AM", "label": ""}, {"id": "1TMdT0kd9_oDkv7INSx-q5ntaY7QYEwwX", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "2:10 PM", "label": "Missed a big one"}, {"id": "1I-bW4c6lmOCFUEq9kFbCmqSuQ30zDFdl", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "3:39 PM", "label": "Map page"}, {"id": "1r7wUfWmuQ3r5oz6Jcooxi_WVQn_z4CKU", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "3:50 PM", "label": "You caught a fish"}, {"id": "1rjki1CI_RT_ogLupJJGFFfJ9PRa-CRMb", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "4:11 PM", "label": "Got away"}, {"id": "1iVlq3jWOXjpW1XHnCQGR4cpn30k9MpLC", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "4:47 PM", "label": "That's a good one"}, {"id": "1wyHvqyzUtexxxXV8Tdm000N0erWTLOuK", "day": "2026-11-21", "dayLabel": "Nov 21", "time": "Highlights", "label": "Highlight reel"}]</script>
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeUrl=u=>typeof u==='string'&&u.startsWith('https://')?u:'';
+const SB_URL='https://jzljhwnyfxpyzidulqrc.supabase.co',SB_KEY='sb_publishable_uoVuYxR3y7xSJ4jCnZwEYw_jUg7yrzs';
 const seed=JSON.parse($('seed').textContent);
 const S={meta:seed.meta,notices:seed.notices,access:seed.access,tour:seed.tour};
 const GROUPS=[['clips','Your clips','Watch, download and pick what gets posted.'],['boat','Your boat','What runs your boat on show days.'],['look','Worth a look','Public CastNET pages.'],['soon','Coming from Brody','Brody sets these up and sends them to you.']];
 const TAGS={live:'Ready now',brody:'Brody sends it',soon:'Coming soon'};
+const READY=()=>document.documentElement.classList.contains('ready');
 const byOrder=a=>[...a].sort((x,y)=>(+x.order||0)-(+y.order||0));
 function render(){
   const m=S.meta||{};
   $('title').textContent=m.title||'Welcome aboard, Shawn';
-  $('intro').textContent=m.intro||'';
+  $('intro').textContent=(READY()&&m.readyIntro)?m.readyIntro:(m.intro||'');
   $('contact').textContent=m.contact||'brody@fishindy.com';
   $('upd').textContent=m.updated?'Page updated '+m.updated+'.':'';
-  $('notices').innerHTML=byOrder(S.notices||[]).map(n=>'<p class="notice">'+esc(n.text)+'</p>').join('');
+  $('notices').innerHTML=byOrder((S.notices||[]).filter(n=>!n.when||(n.when==='ready')===READY())).map(n=>'<p class="notice">'+esc(n.text)+'</p>').join('');
   $('groups').innerHTML=GROUPS.map(([g,t,d])=>{
     const items=byOrder((S.access||[]).filter(a=>a.group===g));
     if(!items.length)return'';
@@ -201,15 +253,74 @@ $('f').addEventListener('submit',async e=>{
   const email=($('contact').textContent||'brody@fishindy.com');
   $('stat').textContent='Saving...';
   try{
-    const res=await fetch('https://jzljhwnyfxpyzidulqrc.supabase.co/rest/v1/shawn_feedback',{method:'POST',headers:{'Content-Type':'application/json',apikey:'sb_publishable_uoVuYxR3y7xSJ4jCnZwEYw_jUg7yrzs',Prefer:'return=minimal'},body:JSON.stringify({kind:'intake',data:d,page:'shawn'})});
+    const res=await fetch(SB_URL+'/rest/v1/shawn_feedback',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Prefer:'return=minimal'},body:JSON.stringify({kind:'intake',data:d,page:'shawn'})});
     if(!res.ok)throw new Error(res.status);
     try{localStorage.setItem('shawn-intake-v1',JSON.stringify(d))}catch(e){}
-    $('stat').textContent='Sent. Brody has it now.';$('hint').textContent='Change anything and send again any time. The newest one is what Brody uses.';return
+    $('stat').textContent='Sent. Brody has it now.';$('hint').textContent='Change anything and send again any time. The newest one is what Brody uses.';
+    setReady(true);document.documentElement.classList.remove('editing');setTimeout(()=>$('clips').scrollIntoView({behavior:'smooth'}),900);return
   }catch(err){}
   $('stat').textContent='Almost done: send this to Brody.';
   $('hint').innerHTML='Copy your answers and text them to Brody, or <a href="mailto:'+esc(email)+'?subject='+encodeURIComponent('CastNET info from '+(d.name||'Shawn'))+'&body='+encodeURIComponent(summary(d))+'">email them to '+esc(email)+'</a>.';
 });
-try{const d=JSON.parse(localStorage.getItem('shawn-intake-v1')||'null');if(d)fill(d)}catch(e){}
+/* clip review */
+const clips=JSON.parse($('clipdata').textContent);
+const LS='shawn-reviews-v1';
+let R={};try{R=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+const store=()=>{try{localStorage.setItem(LS,JSON.stringify(R))}catch(e){}};
+let filter='all';
+const name=c=>c.label?c.label:'Clip at '+c.time;
+const sub=c=>c.dayLabel+(c.label&&!/^(Full day|Highlights)$/.test(c.time)?' · '+c.time:'');
+function card(c){
+  const r=R[c.id]||{};
+  return '<article class="clip'+(r.savedAt?' done':'')+'" data-id="'+esc(c.id)+'">'+
+   '<button class="vid" type="button" aria-label="Play '+esc(name(c))+'"><img loading="lazy" alt="" src="https://drive.google.com/thumbnail?id='+encodeURIComponent(c.id)+'&sz=w400"><span class="play">▶ Play</span></button>'+
+   '<div class="body"><div><h3>'+esc(name(c))+'</h3><div class="sub">'+esc(sub(c))+'</div></div>'+
+   '<div class="stars" role="group" aria-label="Stars">'+[1,2,3,4,5].map(n=>'<button type="button" data-s="'+n+'" class="'+((r.rating||0)>=n?'on':'')+'" aria-label="'+n+' stars">★</button>').join('')+'</div>'+
+   '<div class="pick" role="group" aria-label="Post, keep or cut">'+[['post','Post'],['keep','Keep'],['cut','Cut']].map(([v,l])=>'<button type="button" data-v="'+v+'" class="'+(r.verdict===v?'on':'')+'" aria-pressed="'+(r.verdict===v)+'">'+l+'</button>').join('')+'</div>'+
+   '<textarea aria-label="Note for Brody" placeholder="Note for Brody (optional)" maxlength="2000">'+esc(r.comment||'')+'</textarea>'+
+   '<div class="row"><button class="btn go" type="button" data-save>Save</button><span class="saved">'+(r.savedAt?'Sent to Brody':'')+'</span></div>'+
+   '<a class="open" href="https://drive.google.com/file/d/'+encodeURIComponent(c.id)+'/view" target="_blank" rel="noopener">Open in Drive</a></div></article>';
+}
+function renderClips(){
+  const days=[...new Set(clips.map(c=>c.day))];
+  const show=c=>filter==='all'||(filter==='todo'&&!(R[c.id]||{}).savedAt)||(filter==='post'&&(R[c.id]||{}).verdict==='post');
+  $('days').innerHTML=days.map(d=>{const cs=clips.filter(c=>c.day===d&&show(c));if(!cs.length)return'';return '<section class="day"><h2>'+esc(cs[0].dayLabel)+'</h2><div class="grid">'+cs.map(card).join('')+'</div></section>'}).join('')||'<p style="margin-top:24px;color:var(--soft)">Nothing here yet.</p>';
+  const done=clips.filter(c=>(R[c.id]||{}).savedAt).length;
+  $('count').textContent=done+' of '+clips.length+' reviewed';
+  const txt=revSummary();$('mailall').href='mailto:brody@fishindy.com?subject='+encodeURIComponent('Clip reviews from Shawn')+'&body='+encodeURIComponent(txt);
+}
+function revSummary(){return 'Clip reviews from Shawn\n'+clips.filter(c=>R[c.id]&&(R[c.id].rating||R[c.id].verdict||R[c.id].comment)).map(c=>{const r=R[c.id];return '- '+c.dayLabel+' '+name(c)+(c.label?' ('+c.time+')':'')+': '+(r.rating?r.rating+' stars ':'')+(r.verdict?r.verdict.toUpperCase()+' ':'')+(r.comment?'"'+r.comment+'"':'')}).join('\n')}
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{filter=b.dataset.f;document.querySelectorAll('[data-f]').forEach(x=>x.setAttribute('aria-pressed',x===b));renderClips()});
+$('days').addEventListener('click',async e=>{
+  const card=e.target.closest('.clip');if(!card)return;const id=card.dataset.id;const r=R[id]=R[id]||{};
+  const vid=e.target.closest('.vid');
+  if(vid){const d=document.createElement('div');d.className='vid';d.innerHTML='<iframe src="https://drive.google.com/file/d/'+encodeURIComponent(id)+'/preview" allow="autoplay; fullscreen" allowfullscreen title="Clip player"></iframe>';vid.replaceWith(d);return}
+  const s=e.target.closest('[data-s]');if(s){r.rating=+s.dataset.s;card.querySelectorAll('[data-s]').forEach(b=>b.classList.toggle('on',+b.dataset.s<=r.rating));store();return}
+  const v=e.target.closest('[data-v]');if(v){r.verdict=r.verdict===v.dataset.v?null:v.dataset.v;card.querySelectorAll('[data-v]').forEach(b=>{b.classList.toggle('on',b.dataset.v===r.verdict);b.setAttribute('aria-pressed',b.dataset.v===r.verdict)});store();return}
+  if(e.target.closest('[data-save]')){
+    r.comment=card.querySelector('textarea').value.trim().slice(0,2000);store();
+    const st=card.querySelector('.saved');
+    if(!r.rating&&!r.verdict&&!r.comment){st.textContent='Pick stars, Post/Keep/Cut or write a note first.';return}
+    st.textContent='Saving...';
+    const c=clips.find(x=>x.id===id);
+    try{
+      const res=await fetch(SB_URL+'/rest/v1/shawn_feedback',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY,Prefer:'return=minimal'},body:JSON.stringify({kind:'review',clip_id:id,clip_name:(c.dayLabel+' '+name(c)).slice(0,200),rating:r.rating||null,verdict:r.verdict||null,comment:r.comment||null,page:'shawn'})});
+      if(!res.ok)throw new Error(res.status);
+      r.savedAt=Date.now();store();st.textContent='Sent to Brody';card.classList.add('done');
+      const done=clips.filter(c=>(R[c.id]||{}).savedAt).length;$('count').textContent=done+' of '+clips.length+' reviewed';
+      $('mailall').href='mailto:brody@fishindy.com?subject='+encodeURIComponent('Clip reviews from Shawn')+'&body='+encodeURIComponent(revSummary());
+    }catch(err){st.textContent='Didn\'t send. Use Copy all my reviews below.'}
+  }
+});
+$('days').addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA'){const id=e.target.closest('.clip').dataset.id;(R[id]=R[id]||{}).comment=e.target.value.slice(0,2000);store()}});
+$('copyall').onclick=()=>{navigator.clipboard?.writeText(revSummary()).then(()=>{$('copyall').textContent='Copied'},()=>{$('copyall').textContent='Copy failed, use Email instead'})};
+renderClips();
+function setReady(on){document.documentElement.classList.toggle('ready',on);render()}
+const edit=()=>{document.documentElement.classList.add('editing');$('info').scrollIntoView({behavior:'smooth'})};
+$('editbtn').onclick=edit;$('editinfo').onclick=e=>{e.preventDefault();edit()};
+try{const d=JSON.parse(localStorage.getItem('shawn-intake-v1')||'null');if(d){fill(d);setReady(true)}}catch(e){}
+if(/[?&]info\b/.test(location.search))document.documentElement.classList.add('editing');
+if(!READY())fetch(SB_URL+'/rest/v1/rpc/shawn_intake_done',{method:'POST',headers:{'Content-Type':'application/json',apikey:SB_KEY},body:'{}'}).then(r=>r.ok?r.json():false).then(v=>{if(v===true)setReady(true)}).catch(()=>{});
 }
 </script>
 </body>
